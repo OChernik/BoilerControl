@@ -1,0 +1,157 @@
+<svg xmlns="http://w3.org" viewBox="0 0 1120 720" width="1120" height="720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 22px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-size: 13px; fill: #64748b; }
+      .box-title { font-size: 14px; font-weight: bold; fill: #ffffff; }
+      .pin-text { font-size: 11px; font-family: Consolas, monospace; fill: #f8fafc; }
+      .pin-text-dark { font-size: 12px; font-family: Consolas, monospace; fill: #1e293b; font-weight: bold; }
+      .note-text { font-size: 12px; fill: #334155; }
+      .wire-vcc { stroke: #dc2626; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-gnd { stroke: #1e293b; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-sda { stroke: #2563eb; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-scl { stroke: #16a34a; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-ds  { stroke: #d97706; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- Фон -->
+  <rect width="1120" height="720" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Заголовок -->
+  <text x="35" y="42" class="title">Схема подключения: Контроль отопления и климата (DOIT ESP32 DEVKIT V1 — 30 pin)</text>
+  <text x="35" y="64" class="subtitle">Шина I2C: GPIO 21 (SDA), GPIO 22 (SCL) | Шина 1-Wire: GPIO 16 | Питание всех модулей: +3.3V</text>
+
+  <!-- ==================== ПЛАТА ESP32 (30 PIN) ==================== -->
+  <g transform="translate(60, 100)">
+    <!-- Текстолит -->
+    <rect x="0" y="0" width="250" height="530" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+    <!-- Металлический экран ESP-WROOM-32 -->
+    <rect x="45" y="18" width="160" height="150" rx="4" fill="#94a3b8" stroke="#64748b" stroke-width="2"/>
+    <text x="125" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">ESP-WROOM-32</text>
+    <text x="125" y="110" text-anchor="middle" font-size="11" fill="#334155">DOIT DEVKIT V1</text>
+    <text x="125" y="126" text-anchor="middle" font-size="11" fill="#334155">(30 PINS)</text>
+
+    <!-- Разъем Micro-USB внизу -->
+    <rect x="92" y="495" width="66" height="42" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+    <text x="125" y="520" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">USB</text>
+
+    <!-- Левый ряд пинов (1..15) -->
+    <!-- 1: EN, 2: VP, 3: VN, 4: D34, 5: D35, 6: D32, 7: D33, 8: D25, 9: D26, 10: D27, 11: D14, 12: D12, 13: D13, 14: GND, 15: VIN -->
+    <g id="left-pins">
+      <circle cx="16" cy="185" r="5" fill="#eab308"/><text x="28" y="189" class="pin-text">EN</text>
+      <circle cx="16" cy="206" r="5" fill="#eab308"/><text x="28" y="210" class="pin-text">VP</text>
+      <circle cx="16" cy="227" r="5" fill="#eab308"/><text x="28" y="231" class="pin-text">VN</text>
+      <circle cx="16" cy="248" r="5" fill="#eab308"/><text x="28" y="252" class="pin-text">D34</text>
+      <circle cx="16" cy="269" r="5" fill="#eab308"/><text x="28" y="273" class="pin-text">D35</text>
+      <circle cx="16" cy="290" r="5" fill="#eab308"/><text x="28" y="294" class="pin-text">D32</text>
+      <circle cx="16" cy="311" r="5" fill="#eab308"/><text x="28" y="315" class="pin-text">D33</text>
+      <circle cx="16" cy="332" r="5" fill="#eab308"/><text x="28" y="336" class="pin-text">D25</text>
+      <circle cx="16" cy="353" r="5" fill="#eab308"/><text x="28" y="357" class="pin-text">D26</text>
+      <circle cx="16" cy="374" r="5" fill="#eab308"/><text x="28" y="378" class="pin-text">D27</text>
+      <circle cx="16" cy="395" r="5" fill="#eab308"/><text x="28" y="399" class="pin-text">D14</text>
+      <circle cx="16" cy="416" r="5" fill="#eab308"/><text x="28" y="420" class="pin-text">D12</text>
+      <circle cx="16" cy="437" r="5" fill="#eab308"/><text x="28" y="441" class="pin-text">D13</text>
+      <circle cx="16" cy="458" r="5" fill="#eab308"/><text x="28" y="462" class="pin-text">GND</text>
+      <circle cx="16" cy="479" r="5" fill="#eab308"/><text x="28" y="483" class="pin-text">VIN</text>
+    </g>
+
+    <!-- Правый ряд пинов (1..15 сверху вниз) -->
+    <!-- 1: D23, 2: D22 (SCL), 3: TX0, 4: RX0, 5: D21 (SDA), 6: D19, 7: D18, 8: D5, 9: TX2 (D17), 10: RX2 (D16), 11: D4, 12: D2, 13: D15, 14: GND, 15: 3V3 -->
+    <g id="right-pins">
+      <circle cx="234" cy="185" r="5" fill="#eab308"/><text x="220" y="189" text-anchor="end" class="pin-text">D23</text>
+      <!-- D22 SCL -->
+      <circle cx="234" cy="206" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="220" y="210" text-anchor="end" class="pin-text" font-weight="bold">D22 (SCL)</text>
+
+      <circle cx="234" cy="227" r="5" fill="#eab308"/><text x="220" y="231" text-anchor="end" class="pin-text">TX0</text>
+      <circle cx="234" cy="248" r="5" fill="#eab308"/><text x="220" y="252" text-anchor="end" class="pin-text">RX0</text>
+
+      <!-- D21 SDA -->
+      <circle cx="234" cy="269" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="220" y="273" text-anchor="end" class="pin-text" font-weight="bold">D21 (SDA)</text>
+
+      <circle cx="234" cy="290" r="5" fill="#eab308"/><text x="220" y="294" text-anchor="end" class="pin-text">D19</text>
+      <circle cx="234" cy="311" r="5" fill="#eab308"/><text x="220" y="315" text-anchor="end" class="pin-text">D18</text>
+      <circle cx="234" cy="332" r="5" fill="#eab308"/><text x="220" y="336" text-anchor="end" class="pin-text">D5</text>
+      <circle cx="234" cy="353" r="5" fill="#eab308"/><text x="220" y="357" text-anchor="end" class="pin-text">D17</text>
+
+      <!-- D16 (RX2) 1-Wire -->
+      <circle cx="234" cy="374" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="220" y="378" text-anchor="end" class="pin-text" font-weight="bold">D16 (RX2)</text>
+
+      <circle cx="234" cy="395" r="5" fill="#eab308"/><text x="220" y="399" text-anchor="end" class="pin-text">D4</text>
+      <circle cx="234" cy="416" r="5" fill="#eab308"/><text x="220" y="420" text-anchor="end" class="pin-text">D2</text>
+      <circle cx="234" cy="437" r="5" fill="#eab308"/><text x="220" y="441" text-anchor="end" class="pin-text">D15</text>
+
+      <!-- GND -->
+      <circle cx="234" cy="458" r="6" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="220" y="462" text-anchor="end" class="pin-text" font-weight="bold">GND</text>
+
+      <!-- 3V3 -->
+      <circle cx="234" cy="479" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="220" y="483" text-anchor="end" class="pin-text" font-weight="bold">3V3</text>
+    </g>
+  </g>
+
+  <!-- ==================== ВЕРТИКАЛЬНЫЕ МАГИСТРАЛИ ШИН ==================== -->
+  <!-- Координаты пинов на общем холсте:
+       D22 (SCL): x=294, y=306 -> магистраль SCL на x=390
+       D21 (SDA): x=294, y=369 -> магистраль SDA на x=420
+       D16 (DS):  x=294, y=474 -> линия на x=450
+       GND:       x=294, y=558 -> магистраль GND на x=480
+       3V3:       x=294, y=579 -> магистраль 3V3 на x=510
+  -->
+
+  <!-- Магистраль SCL (Зелёный) -->
+  <path d="M 300 306 L 390 306 L 390 165 L 660 165" class="wire-scl"/>
+  <path d="M 390 306 L 390 315 L 660 315" class="wire-scl"/>
+  <path d="M 390 315 L 390 465 L 660 465" class="wire-scl"/>
+  <circle cx="390" cy="306" r="4.5" fill="#16a34a"/>
+  <circle cx="390" cy="315" r="4.5" fill="#16a34a"/>
+
+  <!-- Магистраль SDA (Синий) -->
+  <path d="M 300 369 L 420 369 L 420 140 L 660 140" class="wire-sda"/>
+  <path d="M 420 369 L 420 290 L 660 290" class="wire-sda"/>
+  <path d="M 420 369 L 420 440 L 660 440" class="wire-sda"/>
+  <circle cx="420" cy="369" r="4.5" fill="#2563eb"/>
+  <circle cx="420" cy="290" r="4.5" fill="#2563eb"/>
+
+  <!-- Линия DS18B20 DQ (Оранжевый) -->
+  <path d="M 300 474 L 450 474 L 450 615 L 660 615" class="wire-ds"/>
+
+  <!-- Магистраль GND (Чёрный) -->
+  <path d="M 300 558 L 480 558 L 480 115 L 660 115" class="wire-gnd"/>
+  <path d="M 480 265 L 660 265" class="wire-gnd"/>
+  <path d="M 480 415 L 660 415" class="wire-gnd"/>
+  <path d="M 480 558 L 480 590 L 660 590" class="wire-gnd"/>
+  <circle cx="480" cy="558" r="4.5" fill="#1e293b"/>
+  <circle cx="480" cy="265" r="4.5" fill="#1e293b"/>
+  <circle cx="480" cy="415" r="4.5" fill="#1e293b"/>
+
+  <!-- Магистраль +3.3V (Красный) -->
+  <path d="M 300 579 L 510 579 L 510 90 L 660 90" class="wire-vcc"/>
+  <path d="M 510 240 L 660 240" class="wire-vcc"/>
+  <path d="M 510 390 L 660 390" class="wire-vcc"/>
+  <path d="M 510 565 L 660 565" class="wire-vcc"/>
+  <circle cx="510" cy="579" r="4.5" fill="#dc2626"/>
+  <circle cx="510" cy="240" r="4.5" fill="#dc2626"/>
+  <circle cx="510" cy="390" r="4.5" fill="#dc2626"/>
+  <circle cx="510" cy="565" r="4.5" fill="#dc2626"/>
+
+  <!-- Подтягивающий резистор 4.7 кОм для DS18B20 между +3.3V (y=565) и DQ (y=615) на x=595 -->
+  <path d="M 595 565 L 595 576" class="wire-vcc"/>
+  <rect x="587" y="576" width="16" height="28" rx="2" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+  <path d="M 595 604 L 595 615" class="wire-ds"/>
+  <circle cx="595" cy="565" r="4" fill="#dc2626"/>
+  <circle cx="595" cy="615" r="4" fill="#d97706"/>
+  <text x="610" y="594" font-size="11" font-weight="bold" fill="#854d0e">4.7 кОм</text>
+
+  <!-- ==================== БЛОК 1: OLED SSH1106 ==================== -->
+  <g transform="translate(660, 72)">
+    <rect x="0" y="0" width="410" height="115" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="0" y="0" width="410" height="28" rx="8" fill="#0284c7"/>
+    <text x="15" y="19" class="box-title">1. Дисплей OLED SSH1106 1.3" (I2C, адрес 0x3C)</text>
+
+    <circle cx="0" cy="18" r="4" fill="#dc2626"/><text x="14" y="46" class="pin-text-dark">VCC (+3.3V)</text>
+    <circle cx="0" cy="43" r="4" fill="#1e293b"/><text x="14" y="66" class="pin-text-dark">GND (Земля)</text>
